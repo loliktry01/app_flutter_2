@@ -1,184 +1,106 @@
-```python
-readme_content = """# MQTT IoT Control & Monitoring Android App
-
-Aplikasi Android berbasis Flutter yang berfungsi sebagai dashboard mobile untuk memantau sensor lingkungan (Suhu dan Kelembapan) serta mengontrol aktuator LED via mikrokontroler ESP32 menggunakan protokol MQTT. Proyek ini dibangun berdasarkan spesifikasi teknis aplikasi IoT Polines.
-
-## 📌 Arsitektur Sistem
-
-
-```
-
-```text
-SUCCESS
-
-
-```
-
-[ ESP32 Microcontroller ]
-│  ▲ (Publishes Sensor Data / Subscribes to LED Topic)
-▼  │
-[ MQTT Broker (Server) ]
-│  ▲ (Publishes LED Command / Subscribes to Sensor Topics)
-▼  │
-[ Flutter Android App ] ──► [ Local SQLite ] (Historical Dashboard)
-
-```
-
-## 🚀 Fitur Utama
-
-* **Otentikasi MQTT yang Aman:** Formulir konfigurasi interaktif untuk memasukkan kredensial MQTT Broker kustom (`Host`, `Port`, `Username`, `Password`).
-* **Kontrol Aktuator Real-time:** Antarmuka sakelar (*toggle switch*) untuk mengirim perintah (`1` untuk ON, `0` untuk OFF) ke topik `polines/data/led` dengan tingkat keandalan **QoS 1**.
-* **Langganan Telemetri Langsung (Live Telemetry):** Berlangganan otomatis secara *real-time* ke topik data dari ESP32:
-  * `polines/data/sensor/suhu` (Temperatur)
-  * `polines/data/sensor/humidity` (Kelembapan)
-* **Rekomendasi Pintar Otomatis (*Rule Engine*):** Analisis data telemetri di sisi klien (*client-side*) untuk memberikan peringatan dan rekomendasi tindakan secara langsung (misal: kondisi ruangan terlalu lembap/panas).
-* **Dashboard Data Historis:** Penyimpanan lokal persisten menggunakan **SQLite** (`sqflite`) untuk mencatat log sensor, yang kemudian divisualisasikan melalui grafik tren analitis (`fl_chart`).
-
-## 🛠️ Teknologi & Dependensi
-
-* **Frontend Framework:** Flutter (Dart)
-* **Target Platform:** Android (API 21+)
-* **Protocol Client:** `mqtt_client`
-* **Local Storage:** `sqflite` & `path`
-* **State Management:** `provider`
-* **UI Components:** `fl_chart` & `intl`
-
-## 💻 Langkah Instalasi & Penggunaan
-
-### 1. Prasyarat
-* Pastikan Flutter SDK telah terinstal di komputer Anda.
-* MQTT Broker lokal (seperti Mosquitto) atau broker publik sudah berjalan.
-* Perangkat Android fisik atau Emulator Android siap digunakan.
-
-### 2. Kloning Repositori
-```bash
-git clone [https://github.com/username/repository-name.git](https://github.com/username/repository-name.git)
-cd repository-name
-
-```
-
-### 3. Ambil Dependensi Proyek
-
-Jalankan perintah berikut di terminal direktori proyek Anda untuk mengunduh semua package yang diperlukan:
-
-```bash
-flutter pub get
-
-```
-
-### 4. Konfigurasi Jaringan Broker Lokal (Penting!)
-
-* **Menggunakan Emulator Android:** Jika MQTT Broker berada di komputer (PC/Laptop) yang sama dengan emulator, gunakan Host IP **`10.0.2.2`** pada konfigurasi aplikasi.
-* **Menggunakan Perangkat Fisik (HP):** Pastikan HP Android dan komputer Anda terhubung ke jaringan Wi-Fi/Hotspot yang sama, lalu gunakan IP lokal komputer Anda (misal: `192.168.1.X`).
-
-### 5. Jalankan Aplikasi
-
-```bash
-flutter run
-
-```
-
-## 📡 Struktur Topik MQTT
-
-| Topik | Tipe Payload | Aksi | Deskripsi |
-| --- | --- | --- | --- |
-| `polines/data/sensor/suhu` | String (Numerik, contoh: `28.5`) | Subscribe | Menerima data suhu dari ESP32 |
-| `polines/data/sensor/humidity` | String (Numerik, contoh: `70.2`) | Subscribe | Menerima data kelembapan dari ESP32 |
-| `polines/data/led` | String (`1` atau `0`) | Publish (QoS 1) | Mengontrol kondisi status pin LED aktuator |
-
-## 📊 Skema Database Lokal (`sensor_logs`)
-
-Aplikasi menggunakan database SQLite internal untuk mencatat riwayat telemetri agar grafik dapat dimuat secara instan saat aplikasi dibuka kembali:
-
-| Kolom | Tipe Data | Atribut | Deskripsi |
-| --- | --- | --- | --- |
-| `id` | INTEGER | PRIMARY KEY AUTOINCREMENT | Identifier unik log |
-| `timestamp` | TEXT | NOT NULL | Waktu payload diterima (Format ISO8601) |
-| `sensor_type` | TEXT | NOT NULL | Jenis sensor (`suhu` atau `humidity`) |
-| `payload_value` | REAL | NOT NULL | Nilai numerik sensor yang diterima |
-
----
-
-Dokumentasi ini disesuaikan berdasarkan dokumen acuan *Technical Specification* proyek aplikasi IoT Control & Monitoring Android.
-"""
-
-with open("README.md", "w", encoding="utf-8") as f:
-f.write(readme_content)
-
-print("SUCCESS")
-
-```
-Your Markdown file is ready
-[file-tag: code-generated-file-0-1781493553107339119]
-
-Berikut adalah isi dari dokumentasi `README.md` profesional yang dirancang khusus untuk repositori GitHub aplikasi Android MQTT Anda berdasarkan dokumen spesifikasi teknis (`tech_spec.md`):
-
-```markdown
 # MQTT IoT Control & Monitoring Android App
 
-Aplikasi Android berbasis Flutter yang berfungsi sebagai dashboard mobile untuk memantau sensor lingkungan (Suhu dan Kelembapan) serta mengontrol aktuator LED via mikrokontroler ESP32 menggunakan protokol MQTT. Proyek ini dibangun berdasarkan spesifikasi teknis aplikasi IoT Polines.
+[![Flutter Version](https://img.shields.io/badge/Flutter-3.x-blue.svg)](https://flutter.dev)
+[![Platform](https://img.shields.io/badge/Platform-Android-green.svg)](https://developer.android.com)
+[![MQTT Protocol](https://img.shields.io/badge/Protocol-MQTT%20v3.1.1-orange.svg)](https://mqtt.org)
 
-## 📌 Arsitektur Sistem
+Aplikasi Android berbasis Flutter yang berfungsi sebagai dashboard mobile untuk memantau sensor lingkungan (Suhu dan Kelembapan) serta mengontrol aktuator LED secara *real-time* via protokol MQTT. Aplikasi ini juga dilengkapi dengan penyimpanan lokal untuk data historis dan mesin aturan otomatis (*rule engine*) di sisi klien.
 
+---
 
-```
+## 📌 Arsitektur & Alur Sistem
 
-[ ESP32 Microcontroller ]
-│  ▲ (Publishes Sensor Data / Subscribes to LED Topic)
-▼  │
+Sistem ini melibatkan integrasi antara perangkat keras (ESP32), MQTT Broker sebagai jembatan komunikasi, dan aplikasi Flutter Android sebagai antarmuka pengguna.
+
+```text
+[ ESP32 Microcontroller ] 
+   │  ▲ (Publishes Sensor Data / Subscribes to LED Topic)
+   ▼  │
 [ MQTT Broker (Server) ]
-│  ▲ (Publishes LED Command / Subscribes to Sensor Topics)
-▼  │
+   │  ▲ (Publishes LED Command / Subscribes to Sensor Topics)
+   ▼  │
 [ Flutter Android App ] ──► [ Local SQLite ] (Historical Dashboard)
 
 ```
 
+---
+
 ## 🚀 Fitur Utama
 
-* **Otentikasi MQTT yang Aman:** Formulir konfigurasi interaktif untuk memasukkan kredensial MQTT Broker kustom (`Host`, `Port`, `Username`, `Password`).
-* **Kontrol Aktuator Real-time:** Antarmuka sakelar (*toggle switch*) untuk mengirim perintah (`1` untuk ON, `0` untuk OFF) ke topik `polines/data/led` dengan tingkat keandalan **QoS 1**.
-* **Langganan Telemetri Langsung (Live Telemetry):** Berlangganan otomatis secara *real-time* ke topik data dari ESP32:
-  * `polines/data/sensor/suhu` (Temperatur)
-  * `polines/data/sensor/humidity` (Kelembapan)
-* **Rekomendasi Pintar Otomatis (*Rule Engine*):** Analisis data telemetri di sisi klien (*client-side*) untuk memberikan peringatan dan rekomendasi tindakan secara langsung (misal: kondisi ruangan terlalu lembap/panas).
-* **Dashboard Data Historis:** Penyimpanan lokal persisten menggunakan **SQLite** (`sqflite`) untuk mencatat log sensor, yang kemudian divisualisasikan melalui grafik tren analitis (`fl_chart`).
+* **Autentikasi MQTT Fleksibel:** Formulir masuk dinamis untuk mengonfigurasi kredensial MQTT Broker (`Host`, `Port`, `Username`, dan `Password`).
+* **Kontrol Aktuator Real-Time:** Sakelar *toggle* UI yang mempublikasikan *payload* (`1` untuk ON, `0` untuk OFF) ke topik `polines/data/led` dengan kualitas layanan **QoS 1**.
+* **Penerima Telemetri Langsung:** Berlangganan secara otomatis (*auto-subscribe*) ke topik sensor:
+* `polines/data/sensor/suhu` (Data Suhu)
+* `polines/data/sensor/humidity` (Data Kelembapan)
 
-## 🛠️ Teknologi & Dependensi
 
-* **Frontend Framework:** Flutter (Dart)
-* **Target Platform:** Android (API 21+)
-* **Protocol Client:** `mqtt_client`
-* **Local Storage:** `sqflite` & `path`
-* **State Management:** `provider`
-* **UI Components:** `fl_chart` & `intl`
+* **Smart Environmental Recommendations:** *Client-side rule engine* yang menganalisis data sensor masuk untuk memberikan peringatan atau rekomendasi tindakan secara otomatis.
+* **Dashboard Data Historis:** Penyimpanan persisten lokal menggunakan **SQLite** untuk mencatat log sensor, yang kemudian divisualisasikan dalam bentuk grafik analitis interaktif.
 
-## 💻 Langkah Instalasi & Penggunaan
+---
+
+## 🛠️ Spesifikasi Teknologi & Dependensi
+
+Aplikasi ini dibangun menggunakan komponen-komponen andal berikut:
+
+| Komponen | Teknologi / Package | Kegunaan |
+| --- | --- | --- |
+| **Framework** | Flutter (Dart) | Pengembangan aplikasi lintas platform (Android API 21+) |
+| **Protokol** | `mqtt_client` | Library utama komunikasi data MQTT stream |
+| **Penyimpanan Lokal** | `sqflite` & `path` | Relational database lokal untuk manajemen log sensor |
+| **State Management** | `provider` | Mengelola state aplikasi dan *stream event* MQTT secara *decoupled* |
+| **Visualisasi UI** | `fl_chart` | Merender grafik tren data historis secara interaktif |
+
+---
+
+## 📊 Skema Database Lokal
+
+### Tabel: `sensor_logs`
+
+Setiap data telemetri yang masuk melalui *stream listener* akan dicatat ke dalam tabel berikut:
+
+| Nama Kolom | Tipe Data | Aturan / Constraints | Deskripsi |
+| --- | --- | --- | --- |
+| `id` | INTEGER | PRIMARY KEY AUTOINCREMENT | Identifier unik setiap log |
+| `timestamp` | TEXT / DATETIME | DEFAULT CURRENT_TIMESTAMP | Waktu saat payload diterima oleh aplikasi |
+| `sensor_type` | VARCHAR(20) | NOT NULL | Jenis data sensor (`suhu` atau `humidity`) |
+| `payload_value` | REAL | NOT NULL | Nilai numerik sensor (Contoh: `28.5`, `70.2`) |
+
+---
+
+## 💻 Langkah Instalasi & Konfigurasi
 
 ### 1. Prasyarat
-* Pastikan Flutter SDK telah terinstal di komputer Anda.
-* MQTT Broker lokal (seperti Mosquitto) atau broker publik sudah berjalan.
-* Perangkat Android fisik atau Emulator Android siap digunakan.
+
+* Flutter SDK (Versi 3.x direkomendasikan)
+* Android Studio / VS Code dengan ekstensi Flutter terinstal
+* MQTT Broker lokal (seperti *Mosquitto*, *EMQX*, atau *HiveMQ*) yang sedang berjalan
 
 ### 2. Kloning Repositori
+
 ```bash
-git clone [https://github.com/username/repository-name.git](https://github.com/username/repository-name.git)
-cd repository-name
+git clone [https://github.com/username/mqtt-iot-control-app.git](https://github.com/username/mqtt-iot-control-app.git)
+cd mqtt-iot-control-app
 
 ```
 
-### 3. Ambil Dependensi Proyek
+### 3. Pasang Dependensi
 
-Jalankan perintah berikut di terminal direktori proyek Anda untuk mengunduh semua package yang diperlukan:
+Unduh seluruh package yang dibutuhkan melalui terminal:
 
 ```bash
 flutter pub get
 
 ```
 
-### 4. Konfigurasi Jaringan Broker Lokal (Penting!)
+### 4. Konfigurasi Jaringan (Penting untuk Local Broker)
 
-* **Menggunakan Emulator Android:** Jika MQTT Broker berada di komputer (PC/Laptop) yang sama dengan emulator, gunakan Host IP **`10.0.2.2`** pada konfigurasi aplikasi.
-* **Menggunakan Perangkat Fisik (HP):** Pastikan HP Android dan komputer Anda terhubung ke jaringan Wi-Fi/Hotspot yang sama, lalu gunakan IP lokal komputer Anda (misal: `192.168.1.X`).
+Jika Anda menguji aplikasi menggunakan **Android Emulator** dan MQTT Broker berjalan di komputer yang sama (`localhost`), gunakan IP berikut saat melakukan koneksi di aplikasi:
+
+* **Host Emulator Android:** `10.0.2.2`
+* **Port Default:** `1883`
+
+> 💡 **Catatan untuk Perangkat Fisik:** Jika menguji langsung menggunakan HP Android fisik, pastikan HP dan komputer Anda berada dalam satu jaringan Wi-Fi yang sama, lalu gunakan IP lokal komputer Anda (misal: `192.168.1.X`).
 
 ### 5. Jalankan Aplikasi
 
@@ -187,29 +109,24 @@ flutter run
 
 ```
 
-## 📡 Struktur Topik MQTT
+---
 
-| Topik | Tipe Payload | Aksi | Deskripsi |
-| --- | --- | --- | --- |
-| `polines/data/sensor/suhu` | String (Numerik, contoh: `28.5`) | Subscribe | Menerima data suhu dari ESP32 |
-| `polines/data/sensor/humidity` | String (Numerik, contoh: `70.2`) | Subscribe | Menerima data kelembapan dari ESP32 |
-| `polines/data/led` | String (`1` atau `0`) | Publish (QoS 1) | Mengontrol kondisi status pin LED aktuator |
+## 🎛️ Konfigurasi Topik MQTT
 
-## 📊 Skema Database Lokal (`sensor_logs`)
+Untuk mengintegrasikan perangkat keras (seperti ESP32) Anda dengan aplikasi ini, pastikan kode pada mikroklontroler mempublikasikan dan berlangganan ke topik berikut:
 
-Aplikasi menggunakan database SQLite internal untuk mencatat riwayat telemetri agar grafik dapat dimuat secara instan saat aplikasi dibuka kembali:
+* **Publish (Dari ESP32):**
+* `polines/data/sensor/suhu` -> Mengirim nilai desimal (String) contoh: `29.5`
+* `polines/data/sensor/humidity` -> Mengirim nilai desimal (String) contoh: `65.0`
 
-| Kolom | Tipe Data | Atribut | Deskripsi |
-| --- | --- | --- | --- |
-| `id` | INTEGER | PRIMARY KEY AUTOINCREMENT | Identifier unik log |
-| `timestamp` | TEXT | NOT NULL | Waktu payload diterima (Format ISO8601) |
-| `sensor_type` | TEXT | NOT NULL | Jenis sensor (`suhu` atau `humidity`) |
-| `payload_value` | REAL | NOT NULL | Nilai numerik sensor yang diterima |
+
+* **Subscribe (Oleh ESP32):**
+* `polines/data/led` -> Menerima perintah status `1` (ON) atau `0` (OFF)
+
+
 
 ---
 
-Dokumentasi ini disesuaikan berdasarkan dokumen acuan *Technical Specification* proyek aplikasi IoT Control & Monitoring Android.
+## 📝 Lisensi
 
-```
-
-```
+Proyek ini dilisensikan di bawah **MIT License** - Lihat file [LICENSE](https://www.google.com/search?q=LICENSE) untuk informasi lebih lanjut.
